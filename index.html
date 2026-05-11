@@ -21,11 +21,10 @@
         .text-pink-dark {
             color: #D48197;
         }
-        .hover-scale {
-            transition: transform 0.3s ease;
-        }
-        .hover-scale:hover {
-            transform: scale(1.02);
+        .header-logo {
+            width: 100px;
+            height: auto;
+            max-height: 100%;
         }
         input, select {
             border: 1px solid #e5e7eb;
@@ -36,15 +35,46 @@
             border-color: #FFD1DC;
             box-shadow: 0 0 0 2px rgba(255, 209, 220, 0.5);
         }
-        /* Custom Logo sizing without expanding header height */
-        .header-logo {
-            width: 100px;
-            height: auto;
-            max-height: 100%;
+        /* Lightbox Styles */
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        /* Active Thumbnail */
+        .thumb-active {
+            border: 3px solid #FFD1DC;
+        }
+        /* Adjusted Main Image Container */
+        .main-img-container {
+            max-height: 500px; /* تقليل الارتفاع الأقصى للصورة الرئيسية */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .main-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* ضمان عدم قص الصورة */
+            background-color: #fff;
         }
     </style>
 </head>
 <body class="text-gray-800">
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <span class="absolute top-5 right-5 text-white cursor-pointer"><i data-lucide="x" class="w-10 h-10"></i></span>
+        <img id="lightbox-img" src="" class="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl" onclick="event.stopPropagation()">
+    </div>
 
     <!-- Header -->
     <header class="bg-pink-light shadow-sm sticky top-0 z-50 px-4 h-16 flex items-center">
@@ -66,15 +96,32 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-12">
             <!-- Images Gallery -->
             <div class="space-y-4">
-                <div class="rounded-2xl overflow-hidden shadow-lg bg-white border border-pink-50">
-                    <img src="image1.png" alt="Robe Abaya LAYANE Main" class="w-full h-auto object-cover hover-scale" loading="lazy" onerror="this.src='https://via.placeholder.com/600x800?text=Product+Main+Image'">
+                <!-- Main Image with Arrows (Resized) -->
+                <div class="relative group rounded-2xl overflow-hidden shadow-lg border border-pink-50 bg-white main-img-container">
+                    <img id="main-display-img" src="image1.png" alt="Robe Abaya LAYANE Main" 
+                         class="cursor-zoom-in transition-transform duration-500" 
+                         onclick="openLightbox(this.src)"
+                         onerror="this.src='https://via.placeholder.com/600x800?text=Product+Image'">
+                    
+                    <!-- Navigation Arrows -->
+                    <button onclick="changeImage(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md text-pink-dark transition-all opacity-0 group-hover:opacity-100">
+                        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    </button>
+                    <button onclick="changeImage(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-md text-pink-dark transition-all opacity-0 group-hover:opacity-100">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </button>
                 </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="rounded-xl overflow-hidden shadow-md bg-white border border-pink-50">
-                        <img src="image2.png" alt="Abaya Detail 1" class="w-full h-full object-cover hover-scale" loading="lazy" onerror="this.src='https://via.placeholder.com/300x400?text=Detail+1'">
+
+                <!-- Thumbnails -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="thumbnail-container rounded-xl overflow-hidden shadow-md bg-white border border-pink-50 cursor-pointer thumb-active" onclick="setMainImage(0)">
+                        <img src="image1.png" class="w-full h-20 object-cover" onerror="this.src='https://via.placeholder.com/200x200?text=1'">
                     </div>
-                    <div class="rounded-xl overflow-hidden shadow-md bg-white border border-pink-50">
-                        <img src="image3.png" alt="Abaya Detail 2" class="w-full h-full object-cover hover-scale" loading="lazy" onerror="this.src='https://via.placeholder.com/300x400?text=Detail+2'">
+                    <div class="thumbnail-container rounded-xl overflow-hidden shadow-md bg-white border border-pink-50 cursor-pointer" onclick="setMainImage(1)">
+                        <img src="image2.png" class="w-full h-20 object-cover" onerror="this.src='https://via.placeholder.com/200x200?text=2'">
+                    </div>
+                    <div class="thumbnail-container rounded-xl overflow-hidden shadow-md bg-white border border-pink-50 cursor-pointer" onclick="setMainImage(2)">
+                        <img src="image3.png" class="w-full h-20 object-cover" onerror="this.src='https://via.placeholder.com/200x200?text=3'">
                     </div>
                 </div>
             </div>
@@ -118,19 +165,14 @@
         <section id="order-form" class="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-xl border border-pink-100">
             <h2 class="text-2xl font-bold text-center mb-8 text-gray-800 border-b-2 border-pink-50 pb-4">إستمارة طلب المنتج</h2>
             <form class="space-y-5 text-right">
-                <!-- Full Name -->
                 <div>
                     <label class="block text-gray-700 font-bold mb-2">الاسم الكامل</label>
                     <input type="text" placeholder="أدخل اسمك الكامل" class="w-full px-4 py-3 rounded-xl bg-gray-50" required>
                 </div>
-
-                <!-- Phone Number -->
                 <div>
                     <label class="block text-gray-700 font-bold mb-2">رقم الهاتف</label>
                     <input type="tel" placeholder="05 / 06 / 07" class="w-full px-4 py-3 rounded-xl bg-gray-50 text-left" dir="ltr" required>
                 </div>
-
-                <!-- Wilaya & Baladia -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-gray-700 font-bold mb-2">الولاية</label>
@@ -143,8 +185,6 @@
                         <input type="text" placeholder="اسم البلدية" class="w-full px-4 py-3 rounded-xl bg-gray-50" required>
                     </div>
                 </div>
-
-                <!-- Delivery Type -->
                 <div>
                     <label class="block text-gray-700 font-bold mb-4">نوع التوصيل</label>
                     <div class="grid grid-cols-2 gap-4">
@@ -164,8 +204,6 @@
                         </label>
                     </div>
                 </div>
-
-                <!-- Submit Button -->
                 <button type="submit" class="w-full py-5 bg-pink-light text-gray-800 font-bold text-2xl rounded-2xl shadow-lg hover:bg-pink-200 transition-all active:scale-95 flex items-center justify-center gap-3 mt-8">
                     <span>تأكيد الطلب</span>
                     <i data-lucide="shopping-cart" class="w-6 h-6"></i>
@@ -194,10 +232,48 @@
     </footer>
 
     <script>
-        // Initialize Lucide Icons
         lucide.createIcons();
 
-        // Wilaya List (58)
+        // Image Gallery Logic
+        const images = ["image1.png", "image2.png", "image3.png"];
+        let currentImgIndex = 0;
+        const mainImg = document.getElementById('main-display-img');
+        const thumbnails = document.querySelectorAll('.thumbnail-container');
+
+        function setMainImage(index) {
+            currentImgIndex = index;
+            mainImg.style.opacity = '0';
+            setTimeout(() => {
+                mainImg.src = images[index];
+                mainImg.style.opacity = '1';
+            }, 200);
+            
+            thumbnails.forEach((t, i) => {
+                if(i === index) t.classList.add('thumb-active');
+                else t.classList.remove('thumb-active');
+            });
+        }
+
+        function changeImage(step) {
+            currentImgIndex = (currentImgIndex + step + images.length) % images.length;
+            setMainImage(currentImgIndex);
+        }
+
+        // Lightbox Logic
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Disable scroll
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto'; // Enable scroll
+        }
+
+        // Wilaya List
         const wilayas = [
             "01-Adrar", "02-Chlef", "03-Laghouat", "04-Oum El Bouaghi", "05-Batna", "06-Bejaïa", "07-Biskra", "08-Bechar", "09-Blida", "10-Bouira",
             "11-Tamanrasset", "12-Tébessa", "13-Tlemcen", "14-Tiaret", "15-Tizi Ouzou", "16-Alger", "17-Djelfa", "18-Jijel", "19-Sétif", "20-Saïda",
@@ -215,7 +291,6 @@
             select.appendChild(option);
         });
 
-        // Simple radio styling
         const deliveryRadios = document.querySelectorAll('input[name="delivery"]');
         deliveryRadios.forEach(radio => {
             radio.addEventListener('change', function() {
@@ -227,7 +302,6 @@
                 }
             });
         });
-        // Set default style
         document.querySelector('input[value="home"]').parentElement.classList.add('border-pink-300', 'bg-pink-50');
     </script>
 </body>
