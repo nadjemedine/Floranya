@@ -1,0 +1,231 @@
+
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floranya Collection - Robe Abaya LAYANE</title>
+    <!-- Google Fonts: Amiri -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Amiri', serif;
+            background-color: #FFFDF9; /* Creamy White */
+        }
+        .bg-pink-light {
+            background-color: #FFD1DC; /* Light Pink */
+        }
+        .text-pink-dark {
+            color: #D48197;
+        }
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+        input, select {
+            border: 1px solid #e5e7eb;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus {
+            border-color: #FFD1DC;
+            box-shadow: 0 0 0 2px rgba(255, 209, 220, 0.5);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-pink-light shadow-sm sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="w-10">
+                <a href="https://www.instagram.com/floranyacollection?igsh=d2R0ZWFhaGZxOHl0" target="_blank" class="text-gray-700 hover:text-pink-600 transition-colors">
+                    <i data-lucide="instagram" class="w-6 h-6"></i>
+                </a>
+            </div>
+            <div class="flex-grow flex justify-center">
+                <img src="logo.png" alt="Floranya Logo" class="h-12 object-contain" onerror="this.src='https://via.placeholder.com/150x50?text=LOGO'">
+            </div>
+            <div class="w-10"></div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+        <!-- Product Section -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-12">
+            <!-- Images Gallery -->
+            <div class="space-y-4">
+                <div class="rounded-2xl overflow-hidden shadow-lg bg-white">
+                    <img src="image1.png" alt="Robe Abaya LAYANE Main" class="w-full h-auto object-cover hover-scale" loading="lazy" onerror="this.src='https://via.placeholder.com/600x800?text=Product+Main+Image'">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="rounded-xl overflow-hidden shadow-md bg-white">
+                        <img src="image2.png" alt="Abaya Detail 1" class="w-full h-full object-cover hover-scale" loading="lazy" onerror="this.src='https://via.placeholder.com/300x400?text=Detail+1'">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-md bg-white">
+                        <img src="image3.png" alt="Abaya Detail 2" class="w-full h-full object-cover hover-scale" loading="lazy" onerror="this.src='https://via.placeholder.com/300x400?text=Detail+2'">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div class="space-y-6 text-right">
+                <div>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-2">Robe Abaya LAYANE</h1>
+                    <div class="h-1 w-20 bg-pink-light"></div>
+                </div>
+
+                <div class="space-y-4 bg-white p-6 rounded-2xl shadow-sm border border-pink-50">
+                    <p class="text-xl"><span class="font-bold text-pink-dark">القماش:</span> Crêp Julia/Brocard</p>
+                    <p class="text-xl"><span class="font-bold text-pink-dark">المقاس:</span> Standard (38 40 42 44)</p>
+                </div>
+
+                <!-- Features -->
+                <div class="grid grid-cols-1 gap-3 pt-2">
+                    <div class="flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border-r-4 border-pink-light">
+                        <div class="p-2 bg-pink-50 rounded-full text-pink-dark"><i data-lucide="truck" class="w-5 h-5"></i></div>
+                        <span class="text-lg font-bold">توصيل متوفر لكل الولايات</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border-r-4 border-pink-light">
+                        <div class="p-2 bg-pink-50 rounded-full text-pink-dark"><i data-lucide="award" class="w-5 h-5"></i></div>
+                        <span class="text-lg font-bold">جودة و اتقان</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-3 bg-white rounded-xl shadow-sm border-r-4 border-pink-light">
+                        <div class="p-2 bg-pink-50 rounded-full text-pink-dark"><i data-lucide="banknote" class="w-5 h-5"></i></div>
+                        <span class="text-lg font-bold">دفع عند الاستلام</span>
+                    </div>
+                </div>
+                
+                <a href="#order-form" class="block w-full text-center py-4 bg-pink-light text-gray-800 font-bold text-xl rounded-xl shadow-md hover:bg-pink-200 transition-all">
+                    اطلب الآن - ملء الاستمارة
+                </a>
+            </div>
+        </div>
+
+        <!-- Order Form Section -->
+        <section id="order-form" class="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-xl border border-pink-100">
+            <h2 class="text-2xl font-bold text-center mb-8 text-gray-800">إستمارة طلب المنتج</h2>
+            <form class="space-y-5 text-right">
+                <!-- Full Name -->
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">الاسم الكامل</label>
+                    <input type="text" placeholder="أدخل اسمك الكامل" class="w-full px-4 py-3 rounded-xl bg-gray-50" required>
+                </div>
+
+                <!-- Phone Number -->
+                <div>
+                    <label class="block text-gray-700 font-bold mb-2">رقم الهاتف</label>
+                    <input type="tel" placeholder="05 / 06 / 07" class="w-full px-4 py-3 rounded-xl bg-gray-50 text-left" dir="ltr" required>
+                </div>
+
+                <!-- Wilaya & Baladia -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2">الولاية</label>
+                        <select id="wilaya-select" class="w-full px-4 py-3 rounded-xl bg-gray-50 appearance-none" required>
+                            <option value="">اختر الولاية</option>
+                            <!-- List of 58 Wilayas -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-bold mb-2">البلدية</label>
+                        <input type="text" placeholder="اسم البلدية" class="w-full px-4 py-3 rounded-xl bg-gray-50" required>
+                    </div>
+                </div>
+
+                <!-- Delivery Type -->
+                <div>
+                    <label class="block text-gray-700 font-bold mb-4">نوع التوصيل</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="relative flex items-center justify-center p-4 border-2 rounded-xl cursor-pointer hover:border-pink-200 transition-all" id="home-delivery-label">
+                            <input type="radio" name="delivery" value="home" class="hidden" checked>
+                            <div class="text-center">
+                                <i data-lucide="home" class="w-6 h-6 mx-auto mb-1 text-pink-dark"></i>
+                                <span class="block font-bold">المنزل</span>
+                            </div>
+                        </label>
+                        <label class="relative flex items-center justify-center p-4 border-2 rounded-xl cursor-pointer hover:border-pink-200 transition-all" id="office-delivery-label">
+                            <input type="radio" name="delivery" value="office" class="hidden">
+                            <div class="text-center">
+                                <i data-lucide="building" class="w-6 h-6 mx-auto mb-1 text-pink-dark"></i>
+                                <span class="block font-bold">المكتب</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-5 bg-pink-light text-gray-800 font-bold text-2xl rounded-2xl shadow-lg hover:bg-pink-200 transition-all active:scale-95 flex items-center justify-center gap-3 mt-8">
+                    <span>تأكيد الطلب</span>
+                    <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 bg-white border-t border-gray-100 py-12 px-4">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+            <div class="flex justify-center">
+                <img src="logo.png" alt="Floranya Logo" class="h-16 object-contain" onerror="this.src='https://via.placeholder.com/150x50?text=LOGO'">
+            </div>
+            <p class="text-lg text-gray-600 italic">Boutique Floranya Collection en ligne Abayas haut de gamme.</p>
+            <div class="pt-6 border-t border-gray-50 text-sm text-gray-500">
+                <p class="mb-2 text-base">جميع الحقوق محفوظة &copy; 2024 Floranya Collection</p>
+                <p class="text-base font-bold text-gray-700">
+                    Développée Par | 
+                    <a href="https://www.instagram.com/web___builder?igsh=MTc2eXF0Y3owdGp0NA==" target="_blank" class="text-pink-dark hover:underline">
+                        Web Builder
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Wilaya List (58)
+        const wilayas = [
+            "01-Adrar", "02-Chlef", "03-Laghouat", "04-Oum El Bouaghi", "05-Batna", "06-Bejaïa", "07-Biskra", "08-Bechar", "09-Blida", "10-Bouira",
+            "11-Tamanrasset", "12-Tébessa", "13-Tlemcen", "14-Tiaret", "15-Tizi Ouzou", "16-Alger", "17-Djelfa", "18-Jijel", "19-Sétif", "20-Saïda",
+            "21-Skikda", "22-Sidi Bel Abbès", "23-Annaba", "24-Guelma", "25-Constantine", "26-Médéa", "27-Mostaganem", "28-M'Sila", "29-Mascara", "30-Ouargla",
+            "31-Oran", "32-El Bayadh", "33-Illizi", "34-Bordj Bou Arreridj", "35-Boumerdès", "36-El Tarf", "37-Tindouf", "38-Tissemsilt", "39-El Oued", "40-Khenchela",
+            "41-Souk Ahras", "42-Tipaza", "43-Mila", "44-Aïn Defla", "45-Naâma", "46-Aïn Témouchent", "47-Ghardaïa", "48-Relizane", "49-El M'Ghair", "50-El Meniaa",
+            "51-Ouled Djellal", "52-Bordj Badji Mokhtar", "53-Béni Abbès", "54-Timimoun", "55-Touggourt", "56-Djanet", "57-In Salah", "58-In Guezzam"
+        ];
+
+        const select = document.getElementById('wilaya-select');
+        wilayas.forEach(w => {
+            let option = document.createElement('option');
+            option.value = w;
+            option.textContent = w;
+            select.appendChild(option);
+        });
+
+        // Simple radio styling
+        const deliveryRadios = document.querySelectorAll('input[name="delivery"]');
+        deliveryRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('input[name="delivery"]').forEach(r => {
+                    r.parentElement.classList.remove('border-pink-300', 'bg-pink-50');
+                });
+                if (this.checked) {
+                    this.parentElement.classList.add('border-pink-300', 'bg-pink-50');
+                }
+            });
+        });
+        // Set default style
+        document.querySelector('input[value="home"]').parentElement.classList.add('border-pink-300', 'bg-pink-50');
+    </script>
+</body>
+</html>
+
+```
